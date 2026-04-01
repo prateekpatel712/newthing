@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "LeadStage": {
+      "description": "Supported lead lifecycle stages.",
+      "enum": [
+        "new",
+        "contacted",
+        "qualified",
+        "trial_offered",
+        "trial_booked",
+        "trial_completed",
+        "follow_up_due",
+        "human_escalation",
+        "joined",
+        "lost"
+      ],
+      "title": "LeadStage",
+      "type": "string"
+    },
+    "PolicyDeliveryMode": {
+      "description": "Allowed outbound delivery modes.",
+      "enum": [
+        "freeform",
+        "template",
+        "blocked"
+      ],
+      "title": "PolicyDeliveryMode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Follow-up plan constrained by policy.",
+  "properties": {
+    "cadence_hours": {
+      "maximum": 168,
+      "minimum": 1,
+      "title": "Cadence Hours",
+      "type": "integer"
+    },
+    "delivery_mode": {
+      "$ref": "#/$defs/PolicyDeliveryMode"
+    },
+    "lead_id": {
+      "title": "Lead Id",
+      "type": "string"
+    },
+    "message_body": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Message Body"
+    },
+    "next_contact_at": {
+      "format": "date-time",
+      "title": "Next Contact At",
+      "type": "string"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "stage": {
+      "$ref": "#/$defs/LeadStage"
+    },
+    "stop_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Stop Reason"
+    },
+    "template_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Template Name"
+    }
+  },
+  "required": [
+    "lead_id",
+    "stage",
+    "next_contact_at",
+    "delivery_mode",
+    "cadence_hours",
+    "reason"
+  ],
+  "title": "FollowupPlan",
+  "type": "object"
+}

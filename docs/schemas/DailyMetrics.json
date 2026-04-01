@@ -1,0 +1,81 @@
+{
+  "additionalProperties": false,
+  "description": "Daily branch summary metrics.",
+  "properties": {
+    "branch_id": {
+      "title": "Branch Id",
+      "type": "string"
+    },
+    "date": {
+      "format": "date",
+      "title": "Date",
+      "type": "string"
+    },
+    "joins": {
+      "minimum": 0,
+      "title": "Joins",
+      "type": "integer"
+    },
+    "leads_requiring_human_action": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Leads Requiring Human Action",
+      "type": "array"
+    },
+    "lost_leads": {
+      "minimum": 0,
+      "title": "Lost Leads",
+      "type": "integer"
+    },
+    "new_leads": {
+      "minimum": 0,
+      "title": "New Leads",
+      "type": "integer"
+    },
+    "no_shows": {
+      "minimum": 0,
+      "title": "No Shows",
+      "type": "integer"
+    },
+    "qualified_leads": {
+      "minimum": 0,
+      "title": "Qualified Leads",
+      "type": "integer"
+    },
+    "recommendation": {
+      "title": "Recommendation",
+      "type": "string"
+    },
+    "recurring_objections": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Recurring Objections",
+      "type": "array"
+    },
+    "snapshot_id": {
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "trials_booked": {
+      "minimum": 0,
+      "title": "Trials Booked",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "snapshot_id",
+    "branch_id",
+    "date",
+    "new_leads",
+    "qualified_leads",
+    "trials_booked",
+    "no_shows",
+    "joins",
+    "lost_leads",
+    "recommendation"
+  ],
+  "title": "DailyMetrics",
+  "type": "object"
+}

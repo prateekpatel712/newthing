@@ -1,0 +1,156 @@
+{
+  "$defs": {
+    "BookingConfirmation": {
+      "additionalProperties": false,
+      "description": "Confirmed booking response.",
+      "properties": {
+        "booking_id": {
+          "title": "Booking Id",
+          "type": "string"
+        },
+        "branch_id": {
+          "title": "Branch Id",
+          "type": "string"
+        },
+        "confirmation_message": {
+          "title": "Confirmation Message",
+          "type": "string"
+        },
+        "lead_id": {
+          "title": "Lead Id",
+          "type": "string"
+        },
+        "scheduled_for": {
+          "format": "date-time",
+          "title": "Scheduled For",
+          "type": "string"
+        },
+        "slot_id": {
+          "title": "Slot Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/BookingStatus"
+        }
+      },
+      "required": [
+        "booking_id",
+        "lead_id",
+        "branch_id",
+        "slot_id",
+        "status",
+        "scheduled_for",
+        "confirmation_message"
+      ],
+      "title": "BookingConfirmation",
+      "type": "object"
+    },
+    "BookingStatus": {
+      "description": "Trial booking status.",
+      "enum": [
+        "offered",
+        "booked",
+        "completed",
+        "no_show",
+        "cancelled"
+      ],
+      "title": "BookingStatus",
+      "type": "string"
+    },
+    "ClassSlot": {
+      "additionalProperties": false,
+      "description": "Bookable class slot.",
+      "properties": {
+        "booked_count": {
+          "minimum": 0,
+          "title": "Booked Count",
+          "type": "integer"
+        },
+        "branch_id": {
+          "title": "Branch Id",
+          "type": "string"
+        },
+        "capacity": {
+          "minimum": 1,
+          "title": "Capacity",
+          "type": "integer"
+        },
+        "class_name": {
+          "title": "Class Name",
+          "type": "string"
+        },
+        "end_at": {
+          "format": "date-time",
+          "title": "End At",
+          "type": "string"
+        },
+        "is_trial_eligible": {
+          "title": "Is Trial Eligible",
+          "type": "boolean"
+        },
+        "slot_id": {
+          "title": "Slot Id",
+          "type": "string"
+        },
+        "start_at": {
+          "format": "date-time",
+          "title": "Start At",
+          "type": "string"
+        },
+        "trainer_name": {
+          "title": "Trainer Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slot_id",
+        "branch_id",
+        "class_name",
+        "trainer_name",
+        "start_at",
+        "end_at",
+        "capacity",
+        "booked_count",
+        "is_trial_eligible"
+      ],
+      "title": "ClassSlot",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Booking flow output.",
+  "properties": {
+    "booking_confirmation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BookingConfirmation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "lead_id": {
+      "title": "Lead Id",
+      "type": "string"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "offered_slots": {
+      "items": {
+        "$ref": "#/$defs/ClassSlot"
+      },
+      "title": "Offered Slots",
+      "type": "array"
+    }
+  },
+  "required": [
+    "lead_id",
+    "message"
+  ],
+  "title": "BookingFlowResult",
+  "type": "object"
+}

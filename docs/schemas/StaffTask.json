@@ -1,0 +1,64 @@
+{
+  "$defs": {
+    "TaskStatus": {
+      "description": "Staff task status.",
+      "enum": [
+        "open",
+        "done",
+        "cancelled"
+      ],
+      "title": "TaskStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Internal task for staff follow-up.",
+  "properties": {
+    "branch_id": {
+      "title": "Branch Id",
+      "type": "string"
+    },
+    "due_at": {
+      "format": "date-time",
+      "title": "Due At",
+      "type": "string"
+    },
+    "lead_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lead Id"
+    },
+    "note": {
+      "title": "Note",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/TaskStatus"
+    },
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "branch_id",
+    "title",
+    "due_at",
+    "note",
+    "status"
+  ],
+  "title": "StaffTask",
+  "type": "object"
+}

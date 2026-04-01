@@ -1,0 +1,53 @@
+{
+  "additionalProperties": false,
+  "description": "Membership plan metadata.",
+  "properties": {
+    "branch_id": {
+      "title": "Branch Id",
+      "type": "string"
+    },
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "duration_days": {
+      "minimum": 1,
+      "title": "Duration Days",
+      "type": "integer"
+    },
+    "is_active": {
+      "title": "Is Active",
+      "type": "boolean"
+    },
+    "joining_fee_paise": {
+      "minimum": 0,
+      "title": "Joining Fee Paise",
+      "type": "integer"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "plan_id": {
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "price_paise": {
+      "minimum": 0,
+      "title": "Price Paise",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "plan_id",
+    "branch_id",
+    "name",
+    "price_paise",
+    "joining_fee_paise",
+    "duration_days",
+    "description",
+    "is_active"
+  ],
+  "title": "MembershipPlan",
+  "type": "object"
+}

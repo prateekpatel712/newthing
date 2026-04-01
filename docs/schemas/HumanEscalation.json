@@ -1,0 +1,59 @@
+{
+  "$defs": {
+    "AlertSeverity": {
+      "description": "Alert severity levels.",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "AlertSeverity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Escalation that requires human action.",
+  "properties": {
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "escalation_id": {
+      "title": "Escalation Id",
+      "type": "string"
+    },
+    "lead_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lead Id"
+    },
+    "priority": {
+      "$ref": "#/$defs/AlertSeverity"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "escalation_id",
+    "reason",
+    "summary",
+    "priority",
+    "created_at"
+  ],
+  "title": "HumanEscalation",
+  "type": "object"
+}

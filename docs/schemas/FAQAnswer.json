@@ -1,0 +1,35 @@
+{
+  "additionalProperties": false,
+  "description": "Approved FAQ response.",
+  "properties": {
+    "answer": {
+      "title": "Answer",
+      "type": "string"
+    },
+    "approved": {
+      "title": "Approved",
+      "type": "boolean"
+    },
+    "escalated": {
+      "default": false,
+      "title": "Escalated",
+      "type": "boolean"
+    },
+    "question": {
+      "title": "Question",
+      "type": "string"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    }
+  },
+  "required": [
+    "question",
+    "answer",
+    "source",
+    "approved"
+  ],
+  "title": "FAQAnswer",
+  "type": "object"
+}

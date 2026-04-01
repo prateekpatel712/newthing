@@ -1,0 +1,58 @@
+{
+  "$defs": {
+    "MessageChannel": {
+      "description": "Inbound and outbound channel types.",
+      "enum": [
+        "whatsapp",
+        "web_form"
+      ],
+      "title": "MessageChannel",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Conversation summary stored for the lead.",
+  "properties": {
+    "channel": {
+      "$ref": "#/$defs/MessageChannel"
+    },
+    "last_message_at": {
+      "format": "date-time",
+      "title": "Last Message At",
+      "type": "string"
+    },
+    "lead_id": {
+      "title": "Lead Id",
+      "type": "string"
+    },
+    "objections": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Objections",
+      "type": "array"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    },
+    "summary_id": {
+      "title": "Summary Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "summary_id",
+    "lead_id",
+    "channel",
+    "summary",
+    "last_message_at",
+    "source"
+  ],
+  "title": "ConversationSummary",
+  "type": "object"
+}

@@ -1,0 +1,132 @@
+{
+  "$defs": {
+    "BudgetFit": {
+      "description": "Budget alignment status.",
+      "enum": [
+        "fit",
+        "unclear",
+        "mismatch"
+      ],
+      "title": "BudgetFit",
+      "type": "string"
+    },
+    "Goal": {
+      "description": "Lead fitness goals.",
+      "enum": [
+        "weight_loss",
+        "muscle_gain",
+        "general_fitness",
+        "rehab",
+        "unknown"
+      ],
+      "title": "Goal",
+      "type": "string"
+    },
+    "LocationFit": {
+      "description": "Location alignment status.",
+      "enum": [
+        "fit",
+        "unclear",
+        "mismatch"
+      ],
+      "title": "LocationFit",
+      "type": "string"
+    },
+    "NextBestAction": {
+      "description": "Next action for a qualified or partially qualified lead.",
+      "enum": [
+        "faq_answer",
+        "ask_missing_question",
+        "offer_trial_slots",
+        "human_escalation"
+      ],
+      "title": "NextBestAction",
+      "type": "string"
+    },
+    "TimingFit": {
+      "description": "Time preference categories.",
+      "enum": [
+        "morning",
+        "afternoon",
+        "evening",
+        "flexible",
+        "unknown"
+      ],
+      "title": "TimingFit",
+      "type": "string"
+    },
+    "Urgency": {
+      "description": "Lead urgency bands.",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "title": "Urgency",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Lead qualification output.",
+  "properties": {
+    "budget_fit": {
+      "$ref": "#/$defs/BudgetFit"
+    },
+    "goal": {
+      "$ref": "#/$defs/Goal"
+    },
+    "intent_score": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Intent Score",
+      "type": "integer"
+    },
+    "lead_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lead Id"
+    },
+    "location_fit": {
+      "$ref": "#/$defs/LocationFit"
+    },
+    "missing_fields": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Fields",
+      "type": "array"
+    },
+    "next_best_action": {
+      "$ref": "#/$defs/NextBestAction"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    },
+    "timing_fit": {
+      "$ref": "#/$defs/TimingFit"
+    },
+    "urgency": {
+      "$ref": "#/$defs/Urgency"
+    }
+  },
+  "required": [
+    "goal",
+    "urgency",
+    "timing_fit",
+    "budget_fit",
+    "location_fit",
+    "intent_score",
+    "next_best_action",
+    "summary"
+  ],
+  "title": "QualificationResult",
+  "type": "object"
+}

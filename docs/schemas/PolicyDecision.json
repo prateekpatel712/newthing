@@ -1,0 +1,89 @@
+{
+  "$defs": {
+    "MessageChannel": {
+      "description": "Inbound and outbound channel types.",
+      "enum": [
+        "whatsapp",
+        "web_form"
+      ],
+      "title": "MessageChannel",
+      "type": "string"
+    },
+    "PolicyDeliveryMode": {
+      "description": "Allowed outbound delivery modes.",
+      "enum": [
+        "freeform",
+        "template",
+        "blocked"
+      ],
+      "title": "PolicyDeliveryMode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Result of channel policy evaluation.",
+  "properties": {
+    "allowed": {
+      "title": "Allowed",
+      "type": "boolean"
+    },
+    "audit_log": {
+      "title": "Audit Log",
+      "type": "string"
+    },
+    "channel": {
+      "$ref": "#/$defs/MessageChannel"
+    },
+    "delivery_mode": {
+      "$ref": "#/$defs/PolicyDeliveryMode"
+    },
+    "evaluated_at": {
+      "format": "date-time",
+      "title": "Evaluated At",
+      "type": "string"
+    },
+    "lead_id": {
+      "title": "Lead Id",
+      "type": "string"
+    },
+    "queued_message_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Queued Message Id"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "template_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Template Name"
+    }
+  },
+  "required": [
+    "lead_id",
+    "channel",
+    "allowed",
+    "delivery_mode",
+    "reason",
+    "audit_log",
+    "evaluated_at"
+  ],
+  "title": "PolicyDecision",
+  "type": "object"
+}

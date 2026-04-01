@@ -1,0 +1,154 @@
+{
+  "$defs": {
+    "Goal": {
+      "description": "Lead fitness goals.",
+      "enum": [
+        "weight_loss",
+        "muscle_gain",
+        "general_fitness",
+        "rehab",
+        "unknown"
+      ],
+      "title": "Goal",
+      "type": "string"
+    },
+    "LeadSource": {
+      "description": "Lead acquisition source.",
+      "enum": [
+        "whatsapp",
+        "website",
+        "walk_in",
+        "referral"
+      ],
+      "title": "LeadSource",
+      "type": "string"
+    },
+    "LeadStage": {
+      "description": "Supported lead lifecycle stages.",
+      "enum": [
+        "new",
+        "contacted",
+        "qualified",
+        "trial_offered",
+        "trial_booked",
+        "trial_completed",
+        "follow_up_due",
+        "human_escalation",
+        "joined",
+        "lost"
+      ],
+      "title": "LeadStage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Lead record tracked by the system.",
+  "properties": {
+    "branch_id": {
+      "title": "Branch Id",
+      "type": "string"
+    },
+    "business_id": {
+      "title": "Business Id",
+      "type": "string"
+    },
+    "city": {
+      "title": "City",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "full_name": {
+      "title": "Full Name",
+      "type": "string"
+    },
+    "goal": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Goal"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "last_inbound_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Inbound At"
+    },
+    "last_outbound_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Outbound At"
+    },
+    "lead_id": {
+      "title": "Lead Id",
+      "type": "string"
+    },
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    },
+    "phone_number": {
+      "maxLength": 20,
+      "minLength": 8,
+      "title": "Phone Number",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/LeadSource"
+    },
+    "stage": {
+      "$ref": "#/$defs/LeadStage"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "whatsapp_opt_in": {
+      "title": "Whatsapp Opt In",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "lead_id",
+    "business_id",
+    "branch_id",
+    "full_name",
+    "phone_number",
+    "source",
+    "stage",
+    "whatsapp_opt_in",
+    "created_at",
+    "city"
+  ],
+  "title": "Lead",
+  "type": "object"
+}

@@ -1,0 +1,64 @@
+{
+  "additionalProperties": false,
+  "description": "Business profile used for approved business information.",
+  "properties": {
+    "address": {
+      "title": "Address",
+      "type": "string"
+    },
+    "approved_templates": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Approved Templates",
+      "type": "array"
+    },
+    "branch_id": {
+      "title": "Branch Id",
+      "type": "string"
+    },
+    "business_id": {
+      "title": "Business Id",
+      "type": "string"
+    },
+    "business_name": {
+      "title": "Business Name",
+      "type": "string"
+    },
+    "city": {
+      "title": "City",
+      "type": "string"
+    },
+    "service_window_hours": {
+      "default": 24,
+      "maximum": 72,
+      "minimum": 1,
+      "title": "Service Window Hours",
+      "type": "integer"
+    },
+    "support_phone": {
+      "title": "Support Phone",
+      "type": "string"
+    },
+    "timezone": {
+      "title": "Timezone",
+      "type": "string"
+    },
+    "whatsapp_number": {
+      "title": "Whatsapp Number",
+      "type": "string"
+    }
+  },
+  "required": [
+    "business_id",
+    "business_name",
+    "branch_id",
+    "city",
+    "timezone",
+    "address",
+    "support_phone",
+    "whatsapp_number"
+  ],
+  "title": "BusinessProfile",
+  "type": "object"
+}

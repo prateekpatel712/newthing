@@ -1,0 +1,91 @@
+{
+  "$defs": {
+    "LeadSource": {
+      "description": "Lead acquisition source.",
+      "enum": [
+        "whatsapp",
+        "website",
+        "walk_in",
+        "referral"
+      ],
+      "title": "LeadSource",
+      "type": "string"
+    },
+    "MessageChannel": {
+      "description": "Inbound and outbound channel types.",
+      "enum": [
+        "whatsapp",
+        "web_form"
+      ],
+      "title": "MessageChannel",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Inbound event from WhatsApp or web form.",
+  "properties": {
+    "branch_id": {
+      "title": "Branch Id",
+      "type": "string"
+    },
+    "channel": {
+      "$ref": "#/$defs/MessageChannel"
+    },
+    "customer_name": {
+      "title": "Customer Name",
+      "type": "string"
+    },
+    "event_id": {
+      "title": "Event Id",
+      "type": "string"
+    },
+    "lead_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lead Id"
+    },
+    "message_text": {
+      "minLength": 1,
+      "title": "Message Text",
+      "type": "string"
+    },
+    "metadata": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Metadata",
+      "type": "object"
+    },
+    "phone_number": {
+      "title": "Phone Number",
+      "type": "string"
+    },
+    "received_at": {
+      "format": "date-time",
+      "title": "Received At",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/LeadSource"
+    }
+  },
+  "required": [
+    "event_id",
+    "channel",
+    "source",
+    "received_at",
+    "customer_name",
+    "phone_number",
+    "branch_id",
+    "message_text"
+  ],
+  "title": "InboundEvent",
+  "type": "object"
+}

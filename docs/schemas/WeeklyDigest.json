@@ -1,0 +1,87 @@
+{
+  "additionalProperties": false,
+  "description": "Weekly owner digest.",
+  "properties": {
+    "branch_id": {
+      "title": "Branch Id",
+      "type": "string"
+    },
+    "digest_id": {
+      "title": "Digest Id",
+      "type": "string"
+    },
+    "joins": {
+      "minimum": 0,
+      "title": "Joins",
+      "type": "integer"
+    },
+    "leads_requiring_human_action": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Leads Requiring Human Action",
+      "type": "array"
+    },
+    "lost_leads": {
+      "minimum": 0,
+      "title": "Lost Leads",
+      "type": "integer"
+    },
+    "new_leads": {
+      "minimum": 0,
+      "title": "New Leads",
+      "type": "integer"
+    },
+    "no_shows": {
+      "minimum": 0,
+      "title": "No Shows",
+      "type": "integer"
+    },
+    "qualified_leads": {
+      "minimum": 0,
+      "title": "Qualified Leads",
+      "type": "integer"
+    },
+    "recommendation": {
+      "title": "Recommendation",
+      "type": "string"
+    },
+    "top_recurring_objections": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Top Recurring Objections",
+      "type": "array"
+    },
+    "trials_booked": {
+      "minimum": 0,
+      "title": "Trials Booked",
+      "type": "integer"
+    },
+    "week_end": {
+      "format": "date",
+      "title": "Week End",
+      "type": "string"
+    },
+    "week_start": {
+      "format": "date",
+      "title": "Week Start",
+      "type": "string"
+    }
+  },
+  "required": [
+    "digest_id",
+    "branch_id",
+    "week_start",
+    "week_end",
+    "new_leads",
+    "qualified_leads",
+    "trials_booked",
+    "no_shows",
+    "joins",
+    "lost_leads",
+    "recommendation"
+  ],
+  "title": "WeeklyDigest",
+  "type": "object"
+}

@@ -1,0 +1,69 @@
+[project]
+name = "gym-growth-system"
+version = "0.1.0"
+description = "Production-ready gym lead conversion monorepo."
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "gym-admin-api",
+  "gym-common",
+  "gym-ops-mcp",
+  "gym-orchestrator",
+  "gym-schemas",
+]
+
+[tool.uv.sources]
+gym-admin-api = { workspace = true }
+gym-common = { workspace = true }
+gym-ops-mcp = { workspace = true }
+gym-orchestrator = { workspace = true }
+gym-schemas = { workspace = true }
+
+[tool.uv.workspace]
+members = [
+  "apps/*",
+  "packages/*",
+  "services/*",
+]
+
+[dependency-groups]
+dev = [
+  "httpx>=0.28.1,<0.29",
+  "mypy>=1.16.0,<2",
+  "pytest>=8.4.0,<9",
+  "pytest-asyncio>=1.0.0,<2",
+  "ruff>=0.12.0,<1",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = [
+  "apps/admin_api/src",
+  "apps/orchestrator/src",
+  "packages/common/src",
+  "packages/schemas/src",
+  "services/gym_ops_mcp/src",
+]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "N", "ANN", "RUF"]
+ignore = ["ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["ANN201", "ANN001", "ANN002", "ANN003", "ANN204", "S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+disallow_any_generics = true
+no_implicit_reexport = true
+plugins = ["pydantic.mypy"]
+

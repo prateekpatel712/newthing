@@ -1,0 +1,59 @@
+{
+  "$defs": {
+    "BookingStatus": {
+      "description": "Trial booking status.",
+      "enum": [
+        "offered",
+        "booked",
+        "completed",
+        "no_show",
+        "cancelled"
+      ],
+      "title": "BookingStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Confirmed booking response.",
+  "properties": {
+    "booking_id": {
+      "title": "Booking Id",
+      "type": "string"
+    },
+    "branch_id": {
+      "title": "Branch Id",
+      "type": "string"
+    },
+    "confirmation_message": {
+      "title": "Confirmation Message",
+      "type": "string"
+    },
+    "lead_id": {
+      "title": "Lead Id",
+      "type": "string"
+    },
+    "scheduled_for": {
+      "format": "date-time",
+      "title": "Scheduled For",
+      "type": "string"
+    },
+    "slot_id": {
+      "title": "Slot Id",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/BookingStatus"
+    }
+  },
+  "required": [
+    "booking_id",
+    "lead_id",
+    "branch_id",
+    "slot_id",
+    "status",
+    "scheduled_for",
+    "confirmation_message"
+  ],
+  "title": "BookingConfirmation",
+  "type": "object"
+}
